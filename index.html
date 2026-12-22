@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Machine Learning: Complete Learning Architecture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#tree">Learning Tree</a></li>
+        <li><a href="#cards">Learning Types</a></li>
+        <li><a href="#class-reg">Classify vs Regress</a></li>
+        <li><a href="#neural">Neural Network</a></li>
+        <li><a href="#timeline">Training</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#footer">About</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <h1>Machine Learning: Complete Learning Architecture</h1>
+        <p class="hero-question">How do machines learn from data?</p>
+        <p class="hero-sub">
+          Just like you learn from practice, machines learn from examples.
+        </p>
+      </div>
+    </section>
+
+    <!-- Animated Learning Tree -->
+    <section id="tree" class="section">
+      <div class="container">
+        <h2>🌳 The Learning Tree</h2>
+        <p>
+          Machine learning has three main branches, like a tree growing in
+          different directions.
+        </p>
+        <div class="learning-tree">
+          <!-- SVG goes here -->
+          <svg viewBox="0 0 1000 420" role="img" aria-label="Machine learning tree"><path class="branch" pathLength="1" style="animation-delay:0.3s" d="M500 50 C500 120 180 120 180 190"/><circle class="particle-motion" r="4" fill="#fff"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite" path="M500 50 C500 120 180 120 180 190"/></circle><path class="branch" pathLength="1" style="animation-delay:0.3s" d="M500 50 C500 120 500 120 500 190"/><circle class="particle-motion" r="4" fill="#fff"><animateMotion dur="2.4s" begin="0.2s" repeatCount="indefinite" path="M500 50 C500 120 500 120 500 190"/></circle><path class="branch" pathLength="1" style="animation-delay:0.3s" d="M500 50 C500 120 820 120 820 190"/><circle class="particle-motion" r="4" fill="#fff"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="M500 50 C500 120 820 120 820 190"/></circle><path class="branch" pathLength="1" style="animation-delay:1.2s" d="M180 190 C180 265 95 265 95 340"/><circle class="particle-motion" r="4" fill="#fff"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M180 190 C180 265 95 265 95 340"/></circle><path class="branch" pathLength="1" style="animation-delay:1.2s" d="M180 190 C180 265 275 265 275 340"/><circle class="particle-motion" r="4" fill="#fff"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M180 190 C180 265 275 265 275 340"/></circle><path class="branch" pathLength="1" style="animation-delay:1.2s" d="M500 190 C500 265 500 265 500 340"/><circle class="particle-motion" r="4" fill="#fff"><animateMotion dur="2.4s" begin="1.0s" repeatCount="indefinite" path="M500 190 C500 265 500 265 500 340"/></circle><path class="branch" pathLength="1" style="animation-delay:1.2s" d="M820 190 C820 265 820 265 820 340"/><circle class="particle-motion" r="4" fill="#fff"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M820 190 C820 265 820 265 820 340"/></circle><g class="tnode" style="animation-delay:0.0s"><rect x="380.0" y="24" width="240" height="52" rx="26" stroke="#3ea8ff"/><text x="500" y="57">Machine Learning</text></g><g class="tnode" style="animation-delay:0.8s"><rect x="80.0" y="164" width="200" height="52" rx="26" stroke="#ffc14d"/><text x="180" y="197">Supervised</text></g><g class="tnode" style="animation-delay:0.8s"><rect x="400.0" y="164" width="200" height="52" rx="26" stroke="#ffc14d"/><text x="500" y="197">Unsupervised</text></g><g class="tnode" style="animation-delay:0.8s"><rect x="720.0" y="164" width="200" height="52" rx="26" stroke="#ffc14d"/><text x="820" y="197">Reinforcement</text></g><g class="tnode" style="animation-delay:1.6s"><rect x="10.0" y="314" width="170" height="52" rx="26" stroke="#39ffb0"/><text x="95" y="347">Classification</text></g><g class="tnode" style="animation-delay:1.6s"><rect x="190.0" y="314" width="170" height="52" rx="26" stroke="#39ffb0"/><text x="275" y="347">Regression</text></g><g class="tnode" style="animation-delay:1.6s"><rect x="415.0" y="314" width="170" height="52" rx="26" stroke="#39ffb0"/><text x="500" y="347">Clustering</text></g><g class="tnode" style="animation-delay:1.6s"><rect x="710.0" y="314" width="220" height="52" rx="26" stroke="#39ffb0"/><text x="820" y="347">Trial and Reward</text></g></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Learning-Type Cards -->
+    <section id="cards" class="section">
+      <div class="container">
+        <h2>📚 Three Learning Types</h2>
+        <div class="cards-grid">
+          <!-- Supervised Card -->
+          <div class="card card-supervised">
+            <h3>Supervised Learning</h3>
+            <p>
+              <strong>One-line meaning:</strong> learns from examples that
+              already have the right answer.
+            </p>
+            <p>
+              <strong>Real-life example:</strong> spam email detection – emails
+              marked as spam or not spam.
+            </p>
+            <p>
+              <strong>How it works:</strong> shows the machine labeled data so
+              it can copy the pattern.
+            </p>
+          </div>
+
+          <!-- Unsupervised Card -->
+          <div class="card card-unsupervised">
+            <h3>Unsupervised Learning</h3>
+            <p>
+              <strong>One-line meaning:</strong> finds groups and patterns when
+              there are no right answers.
+            </p>
+            <p>
+              <strong>Real-life example:</strong> grouping shoppers by what they
+              buy together.
+            </p>
+            <p>
+              <strong>How it works:</strong> lets the machine discover hidden
+              structures on its own.
+            </p>
+          </div>
+
+          <!-- Reinforcement Card -->
+          <div class="card card-reinforcement">
+            <h3>Reinforcement Learning</h3>
+            <p>
+              <strong>One-line meaning:</strong> learns from rewards and
+              penalties like a game.
+            </p>
+            <p>
+              <strong>Real-life example:</strong> a game-playing agent that wins
+              by scoring points.
+            </p>
+            <p>
+              <strong>How it works:</strong> gets a reward for good moves and a
+              penalty for bad ones.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glowing Algorithm Cards -->
+    <section id="algo-cards" class="section">
+      <div class="container">
+        <h2>✨ Popular Algorithms</h2>
+        <p>
+          Four common methods and what each one does.
+        </p>
+        <div class="algorithm-cards">
+          <!-- Linear Regression Card -->
+          <div class="algo-card algo-linear">
+            <div class="neon-border"></div>
+            <div class="type">Linear Regression</div>
+            <p><strong>Learning type:</strong> Regression (predicts numbers)</p>
+            <p>
+              <strong>Explanation:</strong> Predicts a continuous value by
+              fitting a line through data points.
+            </p>
+            <p>
+              <strong>Example:</strong> House price prediction based on square
+              footage.
+            </p>
+          </div>
+
+          <!-- Decision Tree Card -->
+          <div class="algo-card algo-decision">
+            <div class="neon-border"></div>
+            <div class="type">Decision Tree</div>
+            <p><strong>Learning type:</strong> Supervised</p>
+            <p>
+              <strong>Explanation:</strong> Uses a tree-like structure of
+              if‑then rules to make decisions.
+            </p>
+            <p>
+              <strong>Example:</strong> Deciding whether to play tennis based on
+              weather conditions.
+            </p>
+          </div>
+
+          <!-- K-Means Card -->
+          <div class="algo-card algo-kmeans">
+            <div class="neon-border"></div>
+            <div class="type">K‑Means</div>
+            <p><strong>Learning type:</strong> Unsupervised</p>
+            <p>
+              <strong>Explanation:</strong> Groups data into k clusters by
+              minimizing distance to cluster centers.
+            </p>
+            <p>
+              <strong>Example:</strong> Grouping shoppers into spending‑style
+              clusters.
+            </p>
+          </div>
+
+          <!-- Q‑Learning Card -->
+          <div class="algo-card algo-ql">
+            <div class="neon-border"></div>
+            <div class="type">Q‑Learning</div>
+            <p><strong>Learning type:</strong> Reinforcement</p>
+            <p>
+              <strong>Explanation:</strong> Learns a value function (Q‑value)
+              that tells how good an action is.
+            </p>
+            <p>
+              <strong>Example:</strong> A game‑playing agent learning to win by
+              maximizing reward.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classification vs Regression Cards -->
+    <section id="class-reg" class="section">
+      <div class="container">
+        <h2>🎯 Classification vs Regression</h2>
+        <div class="two-cards">
+          <!-- Classification Card -->
+          <div class="card classification-card">
+            <h3>Classification</h3>
+            <p>
+              <strong>One-line meaning:</strong> picks a category or label for
+              something.
+            </p>
+            <p>
+              <strong>Real-life example:</strong> cat or dog? – the model
+              decides which animal a picture shows.
+            </p>
+            <p>
+              <strong>How it works:</strong> sorts input into "bins" like cat,
+              dog, or other categories.
+            </p>
+            <svg class="svg-diagram" viewBox="0 0 300 160" role="img" aria-label="Cats and dogs split by a line"><circle class="pop" cx="50" cy="45" r="9" fill="#3ea8ff" style="animation-delay:0.0s"/><circle class="pop" cx="85" cy="70" r="9" fill="#3ea8ff" style="animation-delay:0.2s"/><circle class="pop" cx="55" cy="95" r="9" fill="#3ea8ff" style="animation-delay:0.4s"/><circle class="pop" cx="215" cy="50" r="9" fill="#ff4fd8" style="animation-delay:0.6000000000000001s"/><circle class="pop" cx="250" cy="85" r="9" fill="#ff4fd8" style="animation-delay:0.8s"/><circle class="pop" cx="210" cy="100" r="9" fill="#ff4fd8" style="animation-delay:1.0s"/><path class="branch" pathLength="1" d="M150 15 L150 130"/><text x="65" y="148">Cats</text><text x="230" y="148">Dogs</text></svg>
+          </div>
+
+          <!-- Regression Card -->
+          <div class="card regression-card">
+            <h3>Regression</h3>
+            <p>
+              <strong>One-line meaning:</strong> predicts a number or amount.
+            </p>
+            <p>
+              <strong>Real-life example:</strong> house price – the model
+              guesses how much a house costs.
+            </p>
+            <p>
+              <strong>How it works:</strong> draws a line through data points to
+              predict the number.
+            </p>
+            <svg class="svg-diagram" viewBox="0 0 300 160" role="img" aria-label="Line predicting house price"><circle class="pop" cx="50" cy="110" r="7" fill="#3ea8ff" style="animation-delay:0.0s"/><circle class="pop" cx="95" cy="95" r="7" fill="#3ea8ff" style="animation-delay:0.2s"/><circle class="pop" cx="140" cy="88" r="7" fill="#3ea8ff" style="animation-delay:0.4s"/><circle class="pop" cx="185" cy="60" r="7" fill="#3ea8ff" style="animation-delay:0.6000000000000001s"/><circle class="pop" cx="235" cy="45" r="7" fill="#3ea8ff" style="animation-delay:0.8s"/><path class="branch" pathLength="1" d="M35 118 L265 35"/><text x="150" y="150">House size → price</text></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Neural Network Diagram -->
+    <section id="neural" class="section">
+      <div class="container">
+        <h2>🤖 Neural Network Diagram</h2>
+        <p>This shows how data flows through layers of a neural network.</p>
+        <div class="neural-net" aria-label="Neural network diagram">
+          <div class="scroll"><svg viewBox="0 0 1000 440" role="img" aria-label="Neural network"><path class="wire" stroke="#3ea8ff" d="M110 102 L370 66"/><circle class="particle-motion" r="4" fill="#3ea8ff"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite" path="M110 102 L370 66"/></circle><path class="wire" stroke="#3ea8ff" d="M110 102 L370 138"/><path class="wire" stroke="#3ea8ff" d="M110 102 L370 210"/><path class="wire" stroke="#3ea8ff" d="M110 102 L370 282"/><circle class="particle-motion" r="4" fill="#3ea8ff"><animateMotion dur="2.4s" begin="0.2s" repeatCount="indefinite" path="M110 102 L370 282"/></circle><path class="wire" stroke="#3ea8ff" d="M110 102 L370 354"/><path class="wire" stroke="#3ea8ff" d="M110 174 L370 66"/><path class="wire" stroke="#3ea8ff" d="M110 174 L370 138"/><path class="wire" stroke="#3ea8ff" d="M110 174 L370 210"/><circle class="particle-motion" r="4" fill="#3ea8ff"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="M110 174 L370 210"/></circle><path class="wire" stroke="#3ea8ff" d="M110 174 L370 282"/><path class="wire" stroke="#3ea8ff" d="M110 174 L370 354"/><path class="wire" stroke="#3ea8ff" d="M110 246 L370 66"/><path class="wire" stroke="#3ea8ff" d="M110 246 L370 138"/><circle class="particle-motion" r="4" fill="#3ea8ff"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M110 246 L370 138"/></circle><path class="wire" stroke="#3ea8ff" d="M110 246 L370 210"/><path class="wire" stroke="#3ea8ff" d="M110 246 L370 282"/><path class="wire" stroke="#3ea8ff" d="M110 246 L370 354"/><circle class="particle-motion" r="4" fill="#3ea8ff"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M110 246 L370 354"/></circle><path class="wire" stroke="#3ea8ff" d="M110 318 L370 66"/><circle class="particle-motion" r="4" fill="#3ea8ff"><animateMotion dur="2.4s" begin="1.0s" repeatCount="indefinite" path="M110 318 L370 66"/></circle><path class="wire" stroke="#3ea8ff" d="M110 318 L370 138"/><path class="wire" stroke="#3ea8ff" d="M110 318 L370 210"/><path class="wire" stroke="#3ea8ff" d="M110 318 L370 282"/><circle class="particle-motion" r="4" fill="#3ea8ff"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M110 318 L370 282"/></circle><path class="wire" stroke="#3ea8ff" d="M110 318 L370 354"/><path class="wire" stroke="#ffc14d" d="M370 66 L630 66"/><circle class="particle-motion" r="4" fill="#ffc14d"><animateMotion dur="2.4s" begin="1.4s" repeatCount="indefinite" path="M370 66 L630 66"/></circle><path class="wire" stroke="#ffc14d" d="M370 66 L630 138"/><path class="wire" stroke="#ffc14d" d="M370 66 L630 210"/><path class="wire" stroke="#ffc14d" d="M370 66 L630 282"/><circle class="particle-motion" r="4" fill="#ffc14d"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M370 66 L630 282"/></circle><path class="wire" stroke="#ffc14d" d="M370 66 L630 354"/><path class="wire" stroke="#ffc14d" d="M370 138 L630 66"/><path class="wire" stroke="#ffc14d" d="M370 138 L630 138"/><path class="wire" stroke="#ffc14d" d="M370 138 L630 210"/><circle class="particle-motion" r="4" fill="#ffc14d"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M370 138 L630 210"/></circle><path class="wire" stroke="#ffc14d" d="M370 138 L630 282"/><path class="wire" stroke="#ffc14d" d="M370 138 L630 354"/><path class="wire" stroke="#ffc14d" d="M370 210 L630 66"/><path class="wire" stroke="#ffc14d" d="M370 210 L630 138"/><circle class="particle-motion" r="4" fill="#ffc14d"><animateMotion dur="2.4s" begin="2.0s" repeatCount="indefinite" path="M370 210 L630 138"/></circle><path class="wire" stroke="#ffc14d" d="M370 210 L630 210"/><path class="wire" stroke="#ffc14d" d="M370 210 L630 282"/><path class="wire" stroke="#ffc14d" d="M370 210 L630 354"/><circle class="particle-motion" r="4" fill="#ffc14d"><animateMotion dur="2.4s" begin="2.2s" repeatCount="indefinite" path="M370 210 L630 354"/></circle><path class="wire" stroke="#ffc14d" d="M370 282 L630 66"/><circle class="particle-motion" r="4" fill="#ffc14d"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite" path="M370 282 L630 66"/></circle><path class="wire" stroke="#ffc14d" d="M370 282 L630 138"/><path class="wire" stroke="#ffc14d" d="M370 282 L630 210"/><path class="wire" stroke="#ffc14d" d="M370 282 L630 282"/><circle class="particle-motion" r="4" fill="#ffc14d"><animateMotion dur="2.4s" begin="0.2s" repeatCount="indefinite" path="M370 282 L630 282"/></circle><path class="wire" stroke="#ffc14d" d="M370 282 L630 354"/><path class="wire" stroke="#ffc14d" d="M370 354 L630 66"/><path class="wire" stroke="#ffc14d" d="M370 354 L630 138"/><path class="wire" stroke="#ffc14d" d="M370 354 L630 210"/><circle class="particle-motion" r="4" fill="#ffc14d"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="M370 354 L630 210"/></circle><path class="wire" stroke="#ffc14d" d="M370 354 L630 282"/><path class="wire" stroke="#ffc14d" d="M370 354 L630 354"/><path class="wire" stroke="#ff4fd8" d="M630 66 L890 210"/><circle class="particle-motion" r="4" fill="#ff4fd8"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M630 66 L890 210"/></circle><path class="wire" stroke="#ff4fd8" d="M630 138 L890 210"/><path class="wire" stroke="#ff4fd8" d="M630 210 L890 210"/><path class="wire" stroke="#ff4fd8" d="M630 282 L890 210"/><circle class="particle-motion" r="4" fill="#ff4fd8"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M630 282 L890 210"/></circle><path class="wire" stroke="#ff4fd8" d="M630 354 L890 210"/><circle class="neuron" cx="110" cy="102" r="18" fill="#3ea8ff" style="color:#3ea8ff;animation-delay:0.0s"/><circle class="neuron" cx="110" cy="174" r="18" fill="#3ea8ff" style="color:#3ea8ff;animation-delay:0.0s"/><circle class="neuron" cx="110" cy="246" r="18" fill="#3ea8ff" style="color:#3ea8ff;animation-delay:0.0s"/><circle class="neuron" cx="110" cy="318" r="18" fill="#3ea8ff" style="color:#3ea8ff;animation-delay:0.0s"/><text class="label" x="110" y="420" fill="#3ea8ff">Data Input</text><circle class="neuron" cx="370" cy="66" r="18" fill="#ffc14d" style="color:#ffc14d;animation-delay:0.4s"/><circle class="neuron" cx="370" cy="138" r="18" fill="#ffc14d" style="color:#ffc14d;animation-delay:0.4s"/><circle class="neuron" cx="370" cy="210" r="18" fill="#ffc14d" style="color:#ffc14d;animation-delay:0.4s"/><circle class="neuron" cx="370" cy="282" r="18" fill="#ffc14d" style="color:#ffc14d;animation-delay:0.4s"/><circle class="neuron" cx="370" cy="354" r="18" fill="#ffc14d" style="color:#ffc14d;animation-delay:0.4s"/><text class="label" x="370" y="420" fill="#ffc14d">Feature Extraction</text><circle class="neuron" cx="630" cy="66" r="18" fill="#ff4fd8" style="color:#ff4fd8;animation-delay:0.8s"/><circle class="neuron" cx="630" cy="138" r="18" fill="#ff4fd8" style="color:#ff4fd8;animation-delay:0.8s"/><circle class="neuron" cx="630" cy="210" r="18" fill="#ff4fd8" style="color:#ff4fd8;animation-delay:0.8s"/><circle class="neuron" cx="630" cy="282" r="18" fill="#ff4fd8" style="color:#ff4fd8;animation-delay:0.8s"/><circle class="neuron" cx="630" cy="354" r="18" fill="#ff4fd8" style="color:#ff4fd8;animation-delay:0.8s"/><text class="label" x="630" y="420" fill="#ff4fd8">Neural Network</text><circle class="neuron" cx="890" cy="210" r="18" fill="#3ea8ff" style="color:#3ea8ff;animation-delay:1.2000000000000002s"/><text class="label" x="890" y="420" fill="#3ea8ff">Output</text></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Training → Testing → Prediction Timeline -->
+    <section id="timeline" class="section">
+      <div class="container">
+        <h2>🏃 Training → Testing → Prediction</h2>
+        <p>Using recognizing fruits as our example:</p>
+        <div class="timeline">
+          <div class="timeline-step">
+            <div class="step-number">1</div>
+            <h3>Training</h3>
+            <p>
+              Show the model many fruit pictures labeled "apple," "banana,"
+              "orange." It learns what makes each different.
+            </p>
+          </div>
+          <div class="timeline-step">
+            <div class="step-number">2</div>
+            <h3>Testing</h3>
+            <p>
+              Show the model fruit pictures it has <em>not seen before</em>.
+              Check if it can still guess correctly.
+            </p>
+          </div>
+          <div class="timeline-step">
+            <div class="step-number">3</div>
+            <h3>Prediction</h3>
+            <p>
+              Show a new fruit picture. The model uses what it learned to name
+              it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Quiz -->
+    <section id="quiz" class="section">
+      <div class="container">
+        <h2>❓ Quick Quiz</h2>
+        <p>Try to answer these. Answers are hidden below.</p>
+        <div class="quiz">
+          <details>
+            <summary>Q1: What does supervised learning use?</summary>
+            <p>
+              A: Labeled examples – data that already has the correct answer.
+            </p>
+          </details>
+          <details>
+            <summary>Q2: What does unsupervised learning find?</summary>
+            <p>A: Groups and patterns without using labels.</p>
+          </details>
+          <details>
+            <summary>
+              Q3: In reinforcement learning, what gives the agent a reward?
+            </summary>
+            <p>A: Good moves or correct actions.</p>
+          </details>
+          <details>
+            <summary>Q4: What does classification predict?</summary>
+            <p>A: A category or label, like "cat" or "dog."</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="section">
+      <div class="container">
+        <p>
+          &copy; 2026 Machine Learning Architecture.</p>
+        <p>Keep learning, keep asking questions!</p>
+      </div>
+    </footer>
+  </body>
+</html>
