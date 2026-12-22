@@ -1,0 +1,852 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px; /* base size; all text >= 16px */
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  background-color: #0a0f24;
+  color: #f0f4f8;
+  min-height: 100vh;
+  overflow-x: hidden; /* no horizontal scrolling */
+}
+
+/* Reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto; /* disable smooth scroll */
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  /* hide moving particles */
+  .particle-motion {
+    display: none !important;
+  }
+  /* simplify dash animations */
+  line[stroke-dasharray],
+  circle[stroke] {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+nav {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+nav a {
+  color: #3ea8ff;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffc14d;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+/* Soft blurred glowing blobs in background */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+}
+
+.blob-1 {
+  width: 300px;
+  height: 300px;
+  background: #3ea8ff;
+  top: -100px;
+  left: -100px;
+}
+
+.blob-2 {
+  width: 200px;
+  height: 200px;
+  background: #ff4fd8;
+  bottom: -50px;
+  right: -50px;
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section {
+  padding: 80px 0;
+}
+
+.section h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  background: linear-gradient(135deg, #3ea8ff, #ffc14d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   LEARNING TREE
+   ============================================================ */
+.learning-tree {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.learning-tree svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ============================================================
+   THREE LEARNING-TYPE CARDS
+   ============================================================ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px rgba(58, 168, 255, 0.4);
+}
+
+.card h3 {
+  color: #ffc14d;
+  margin-bottom: 0.8rem;
+  font-size: 1.2rem;
+}
+
+.card p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   CLASSIFICATION vs REGRESSION CARDS
+   ============================================================ */
+.two-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.classification-card,
+.regression-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.classification-card h3,
+.regression-card h3 {
+  color: #39ffb0;
+  margin-bottom: 0.8rem;
+}
+
+.classification-card p,
+.regression-card p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* SVG diagrams inside cards */
+.svg-diagram {
+  width: 100%;
+  margin-top: 0.8rem;
+  height: auto;
+}
+
+/* ============================================================
+   NEURAL NETWORK DIAGRAM
+   ============================================================ */
+.neural-net {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.layer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.node {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  position: relative;
+}
+
+/* Node colors by layer */
+.blue-node {
+  background: #3ea8ff;
+}
+.yellow-node {
+  background: #ffc14d;
+}
+.pink-node {
+  background: #ff4fd8;
+}
+
+/* Pulsing glow on nodes (one layer after another) */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px currentColor;
+  }
+  50% {
+    opacity: 0.5;
+    box-shadow: 0 0 20px currentColor;
+  }
+}
+
+/* Input layer pulse sequence */
+.pulse-input-1 {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+.pulse-input-2 {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+.pulse-input-3 {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+.pulse-input-4 {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+/* Feature layer pulse sequence */
+.pulse-feature-1 {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+.pulse-feature-2 {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 0.1s;
+}
+.pulse-feature-3 {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+.pulse-feature-4 {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+.pulse-feature-5 {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+/* NN layer pulse sequence */
+.pulse-nn-1 {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+.pulse-nn-2 {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 0.1s;
+}
+.pulse-nn-3 {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+.pulse-nn-4 {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+.pulse-nn-5 {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+/* Output node pulse */
+.output-node {
+  animation: pulse-glow 2s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* Connections between layers */
+.connections line {
+  stroke: #666; /* default */
+  stroke-width: 2;
+  fill: none;
+}
+
+/* Input → Feature (blue lines) */
+.connections.input-feature line {
+  stroke: #3ea8ff;
+}
+
+/* Feature → NN (yellow lines) */
+.connections.feature-nn line {
+  stroke: #ffc14d;
+}
+
+/* NN → Output (pink lines) */
+.connections.nn-output line {
+  stroke: #ff4fd8;
+}
+
+/* Data particles moving along connection lines (SVG animateMotion) */
+.particle-motion {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  /* size is set via SVG r attribute */
+}
+
+/* ============================================================
+   TRAINING → TESTING → PREDICTION TIMELINE
+   ============================================================ */
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 15px;
+  right: 15px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  z-index: 0;
+}
+
+.timeline-step {
+  flex: 1;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  background: #3ea8ff;
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 40px;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ============================================================
+   QUIZZ SECTION
+   ============================================================ */
+.quiz details {
+  margin-bottom: 1rem;
+}
+
+.quiz summary {
+  color: #ffc14d;
+  cursor: pointer;
+  font-weight: bold;
+  margin: -1.5rem -1.5rem 0.8rem;
+  padding: 1.5rem 1.5rem 0.5rem;
+}
+
+.quiz p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem 0;
+  text-align: center;
+  color: #8892a8;
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   GLOWING ALGORITHM CARDS (extra requirement)
+   ============================================================ */
+.algorithm-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.algo-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.algo-card:hover {
+  border-color: #3ea8ff;
+  box-shadow: 0 0 25px rgba(58, 168, 255, 0.4);
+}
+
+.algo-card .neon-border {
+  position: absolute;
+  inset: -4px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #3ea8ff, #ffc14d, #ff4fd8, #39ffb0);
+  background-size: 400% 400%;
+  z-index: -1;
+  animation: neon-border-shift 4s ease-in-out infinite;
+}
+
+@keyframes neon-border-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.algo-card .type {
+  color: #ffc14d;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+  font-weight: bold;
+}
+
+.algo-card .example {
+  font-size: 0.85rem;
+  color: #8892a8;
+  margin-top: 0.5rem;
+}
+
+/* Specific algorithm cards */
+.algo-linear {
+  border-color: #3ea8ff;
+}
+.algo-linear .neon-border {
+  background: linear-gradient(90deg, #3ea8ff, #ffc14d);
+}
+.algo-decision {
+  border-color: #ffc14d;
+}
+.algo-decision .neon-border {
+  background: linear-gradient(90deg, #ffc14d, #ff4fd8);
+}
+.algo-kmeans {
+  border-color: #39ffb0;
+}
+.algo-kmeans .neon-border {
+  background: linear-gradient(90deg, #39ffb0, #3ea8ff);
+}
+.algo-ql {
+  border-color: #ff4fd8;
+}
+.algo-ql .neon-border {
+  background: linear-gradient(90deg, #ff4fd8, #39ffb0);
+}
+/* ===== Layout, font and animation fixes ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+body {
+  font-family: "Lexend", system-ui, sans-serif;
+  line-height: 1.7;
+  overflow-x: clip;
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 45vmax;
+  height: 45vmax;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.25;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+body::before {
+  background: #3ea8ff;
+  top: -15vmax;
+  left: -15vmax;
+}
+body::after {
+  background: #ff4fd8;
+  bottom: -15vmax;
+  right: -15vmax;
+  animation-delay: -7s;
+}
+@keyframes drift {
+  to {
+    transform: translate(12vw, 10vh) scale(1.2);
+  }
+}
+nav {
+  padding: 0.6rem 1rem;
+  background: rgba(10, 15, 36, 0.75);
+}
+nav ul {
+  gap: 0.25rem;
+  overflow-x: auto;
+  justify-content: safe center;
+}
+nav a {
+  display: block;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.8rem;
+}
+.hero {
+  min-height: 90vh;
+  padding-top: 80px;
+}
+h1 {
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  line-height: 1.2;
+  max-width: 18ch;
+  margin: 0 auto 1rem;
+  text-shadow: 0 0 24px rgba(62, 168, 255, 0.7);
+  animation: rise 1s both;
+}
+.hero-question {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  color: #39ffb0;
+  animation: rise 1s 0.3s both;
+}
+.hero-sub {
+  animation: rise 1s 0.6s both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+.section {
+  padding: 56px 0;
+}
+.section h2 {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  line-height: 1.3;
+}
+h2 + p {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.card p,
+.algo-card p,
+.algo-card .example,
+.classification-card p,
+.regression-card p,
+.quiz p,
+footer p {
+  font-size: 1rem;
+  color: #e6ecff;
+  margin-bottom: 0.6rem;
+}
+.card h3,
+.algo-card .type,
+.timeline h3 {
+  font-size: 1.25rem;
+}
+.two-cards,
+.cards-grid,
+.algorithm-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+.learning-tree,
+.scroll {
+  overflow-x: auto;
+}
+.learning-tree svg,
+.scroll svg {
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+  display: block;
+}
+.neural-net {
+  max-width: 1000px;
+}
+svg text {
+  fill: #fff;
+  text-anchor: middle;
+  font-size: 16px;
+}
+.tnode rect {
+  fill: #141c3d;
+  stroke-width: 3;
+}
+.tnode text {
+  font-size: 20px;
+  font-weight: 500;
+}
+.tnode {
+  animation: fade 0.8s both;
+  filter: drop-shadow(0 0 6px rgba(62, 168, 255, 0.6));
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.branch {
+  fill: none;
+  stroke: #3ea8ff;
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  animation: draw 1.2s both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.wire {
+  fill: none;
+  stroke-width: 1.5;
+  opacity: 0.3;
+}
+.neuron {
+  animation: glow 2s ease-in-out infinite;
+}
+@keyframes glow {
+  50% {
+    filter: drop-shadow(0 0 12px currentColor);
+    opacity: 0.65;
+  }
+}
+.scroll .label {
+  font-size: 20px;
+}
+.pop {
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.algo-card {
+  border: 0;
+}
+.algo-card .neon-border {
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  z-index: 0;
+  pointer-events: none;
+  background-size: 300% 300%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.algo-card:hover {
+  transform: translateY(-6px);
+}
+.quiz {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.quiz details {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+}
+.quiz summary {
+  margin: 0;
+  padding: 0;
+}
+.quiz details p {
+  margin: 0.8rem 0 0;
+  color: #39ffb0;
+}
+.quiz details[open] p {
+  animation: rise 0.5s;
+}
+.timeline {
+  gap: 1rem;
+}
+.timeline::before {
+  background: linear-gradient(90deg, #3ea8ff, #ffc14d, #ff4fd8);
+  box-shadow: 0 0 12px #3ea8ff;
+}
+.timeline-step {
+  padding: 0;
+}
+.step-number {
+  color: #0a0f24;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  animation: beat 3s infinite;
+}
+.timeline-step:nth-child(2) .step-number {
+  background: #ffc14d;
+  animation-delay: 1s;
+}
+.timeline-step:nth-child(3) .step-number {
+  background: #ff4fd8;
+  animation-delay: 2s;
+}
+@keyframes beat {
+  15% {
+    transform: scale(1.25);
+    box-shadow: 0 0 20px #fff;
+  }
+  30% {
+    transform: scale(1);
+  }
+}
+@media (max-width: 700px) {
+  .timeline {
+    flex-direction: column;
+  }
+  .timeline::before {
+    display: none;
+  }
+  nav ul {
+    justify-content: flex-start;
+  }
+}
+@supports (animation-timeline: view()) {
+  .card,
+  .algo-card,
+  .timeline-step {
+    animation: reveal both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+  .branch {
+    stroke-dasharray: none;
+  }
+}
+
+/* ===== Extra animations ===== */
+h1{background:linear-gradient(90deg,#3ea8ff,#ff4fd8,#ffc14d,#39ffb0,#3ea8ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:rise 1s both,flow 6s linear infinite}
+.section h2{background-image:linear-gradient(90deg,#3ea8ff,#ffc14d,#ff4fd8,#3ea8ff);background-size:300% 100%;animation:flow 5s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.algo-card .neon-border{animation:flow 3s linear infinite}
+nav a:hover{transform:translateY(-3px);box-shadow:0 0 14px #3ea8ff}
+.hero::before,.hero::after{content:"";position:absolute;bottom:0;width:12px;height:12px;border-radius:50%;pointer-events:none}
+.hero::before{left:12%;background:#39ffb0;box-shadow:25vw -12vh #3ea8ff,55vw 5vh #ff4fd8,70vw -20vh #ffc14d;animation:float 9s linear infinite}
+.hero::after{left:22%;background:#ff4fd8;box-shadow:15vw -25vh #ffc14d,40vw -8vh #39ffb0,60vw -30vh #3ea8ff;animation:float 12s linear 3s infinite both}
+@keyframes float{0%{opacity:0;transform:translateY(0)}20%,70%{opacity:.9}100%{opacity:0;transform:translateY(-70vh)}}
+.tnode rect{animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{50%{stroke-width:6}}
+.wire{opacity:.5;stroke-dasharray:6 10;animation:stream 1s linear infinite}
+@keyframes stream{to{stroke-dashoffset:-16}}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.15),transparent);transform:skewX(-20deg);pointer-events:none}
+.card:hover::after{left:130%;transition:left .8s}
+@supports (animation-timeline:view()){
+ .section h2+p,.learning-tree,.scroll,.quiz details{animation:slide both;animation-timeline:view();animation-range:entry 0% entry 80%}
+ body>nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#3ea8ff,#ff4fd8);transform-origin:left;animation:progress linear;animation-timeline:scroll()}
+}
+@keyframes slide{from{opacity:0;translate:0 40px}}
+@keyframes progress{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero::before,.hero::after{display:none}}
